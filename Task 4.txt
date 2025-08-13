@@ -1,0 +1,74 @@
+Task 4: Setup and Use a Firewall on Windows/Linux
+
+ Objective:  Configure and test basic firewall rules to allow or block traffic. 
+Tools:          Windows Firewall / UFW (Uncomplicated Firewall) on Linux.
+Deliverables: Screenshot/configuration file showing firewall rules applied.
+
+1. Open the Firewall Tool
+* In a terminal, ensure UFW is installed and accessible.
+2. Firewall rules to allow and block the traffic
+ First, we need to update the repository using: 
+sudo apt update	
+Next, we need to install a firewall 
+sudo apt install ufw
+List of applications supported by firewall:
+sudo ufw app list 
+Check firewall status:
+sudo ufw enable--- if its inactive 
+To allow port:
+sudo ufw allow 20/tcp
+Check status of allowed port:
+sudo ufw status verbose 
+To block port:
+sudo ufw deny 23/tcp
+sudo ufw status verbose
+If we don’t remember the port number we can use name instead to allow or block the network ports.
+Eg: sudo ufw allow samba,  sudo ufw status verbose
+Check firewall status by line number:
+sudo ufw status numbered
+Allow / block range of ports:
+sudo ufw allow  20:100/tcp
+sudo ufw allow 101:400/tcp
+Allow/block firewall using ip address
+sudo ufw allow from 192.168.1.1
+sudo ufw deny from 192.168.1.20
+sudo ufw status numbered : for verifying status
+
+Network-Based Security:
+Blacklist Network: denies access to specific items, IP addresses or websites 
+Whitelist Network: Only allow access to a pre–approved list of items, effectively blocking all other access.
+
+1. If we want to delete any rules from the firewall:
+
+  sudo ufw delete 6(line number)
+
+
+IP + Port Based Security
+
+Allowing/blocking specific ports for specific IP addresses
+            sudo ufw allow 192.168.0.1 to any port 22 proto tcp
+Firewall Log Files :-
+To on the logs:
+sudo ufw logging on 
+To check configuration of logs :
+sudo ifconfig 
+To allow the ports in eth:
+sudo ufw allow in on eth0 to any port 23
+To deny the ports in eth log:
+sudo ufw deny in on eth0 from 192.168.1.24
+
+Reset firewall :
+sudo ufw reset 
+Once we reset firewall status turns inactive 
+Again we need to enable status using 
+Sudo ufw status enable.
+
+
+
+
+
+
+
+
+
+
